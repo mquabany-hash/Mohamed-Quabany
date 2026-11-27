@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منظومة مهارات شركة المقاولات المصرية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f3ec;--card:#fff;--ink:#1d2430;--mut:#5d6675;--line:#e1dccf;--acc:#c4631a;--acc2:#1f4e79;--soft:#fbe9d7}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181f;--card:#1d232d;--ink:#eceff4;--mut:#9aa5b5;--line:#2c3441;--acc:#f0924a;--acc2:#7fb2e5;--soft:#3a2a1c}}
+:root[data-theme="dark"]{--bg:#14181f;--card:#1d232d;--ink:#eceff4;--mut:#9aa5b5;--line:#2c3441;--acc:#f0924a;--acc2:#7fb2e5;--soft:#3a2a1c}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,'Segoe UI',sans-serif;line-height:1.7}
+.wrap{max-width:1040px;margin:0 auto;padding:20px 16px 48px}
+header{border-bottom:4px solid var(--acc);padding-bottom:16px;margin-bottom:20px}
+h1{margin:0 0 6px;font-size:clamp(1.5rem,4vw,2.2rem);font-weight:800}
+header p{margin:0;color:var(--mut);max-width:70ch}
+.tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+.tab{font:inherit;font-weight:600;padding:8px 18px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.dep{font:inherit;text-align:right;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.dep b{color:var(--acc);font-size:.85rem}
+.dep span{font-weight:600}
+.dep[aria-pressed="true"]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc);background:var(--soft)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:16px}
+.panel h2{margin:0 0 4px;font-size:1.3rem}
+.panel .sub{color:var(--mut);margin:0 0 14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+h3{font-size:.95rem;color:var(--acc2);margin:0 0 6px}
+ul{margin:0;padding-inline-start:18px}
+li{margin-bottom:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:.85rem;background:var(--soft);color:var(--ink);border:1px solid var(--acc);border-radius:999px;padding:2px 12px;cursor:pointer}
+.kpi{margin-top:14px;padding:10px 14px;border-inline-start:4px solid var(--acc2);background:var(--bg);border-radius:6px;font-size:.92rem}
+select{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%;max-width:420px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:16px}
+.node{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 14px;font-weight:600}
+.node.own{background:var(--acc);border-color:var(--acc);color:#fff}
+.arr{color:var(--mut)}
+.rules li{margin-bottom:8px}
+.tag{display:inline-block;font-size:.8rem;padding:0 8px;border-radius:4px;background:var(--soft);border:1px solid var(--acc);margin-inline-end:4px}
+footer{margin-top:28px;color:var(--mut);font-size:.85rem;border-top:1px solid var(--line);padding-top:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>منظومة مهارات شركة المقاولات العامة</h1>
+<p>اثنتا عشرة إدارة، لكل منها مهارة متخصصة مستقلة، تعمل وفق السوق المصري وتتسلّم وتسلّم بعضها بعضًا عبر مصفوفة تسليم واحدة، لضبط التكلفة ورفع الجودة والإنتاجية والربحية.</p>
+</header>
+
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" aria-selected="true" data-t="deps">الإدارات والمهارات</button>
+<button class="tab" role="tab" aria-selected="false" data-t="mx">مصفوفة التسليم</button>
+<button class="tab" role="tab" aria-selected="false" data-t="rl">القواعد المشتركة</button>
+</div>
+
+<section id="deps">
+<div class="grid" id="grid"></div>
+<div class="panel" id="detail"></div>
+</section>
+
+<section id="mx" hidden>
+<div class="panel">
+<h2>من يُبلَّغ عند كل حدث؟</h2>
+<p class="sub">اختر الحدث لترى المالك الأساسي وسلسلة الإدارات المتأثرة بالترتيب.</p>
+<select id="ev" aria-label="اختر الحدث"></select>
+<div class="flow" id="flow"></div>
+</div>
+</section>
+
+<section id="rl" hidden>
+<div class="panel">
+<h2>لغة بيانات موحدة</h2>
+<ul class="rules">
+<li>رمز المشروع (مثال: PRJ-2026-014)، ورمز بند WBS، ورقم بند BOQ في كل جدول وتقرير.</li>
+<li>كود التكلفة (Cost Code) يربط البند بالمشتريات والمالية.</li>
+<li>العملة جنيه مصري والوحدات متري، وكل رقم يُوسَم: <span class="tag">مؤكد من مستند</span><span class="tag">افتراض</span><span class="tag">يحتاج تحقق</span></li>
+</ul>
+<h2 style="margin-top:20px">قواعد السوق المصري</h2>
+<ul class="rules">
+<li>لا تُثبَّت أسعار الحديد والأسمنت والنحاس والعمالة من الذاكرة؛ تُؤخذ من مصدر حديث مع هامش حساسية لسعر الصرف.</li>
+<li>الضرائب والتأمينات وقانون العمل تتغير؛ تُراجَع النسب السارية مع المحاسب القانوني والمستشار القانوني.</li>
+<li>يُفرَّق بين الجهات العامة (قانون التعاقدات العامة ولائحته) والقطاع الخاص (العقد والقانون المدني، غالبًا FIDIC أو عقد معدّل).</li>
+<li>الواقع المحلي في الحسبان: الصيف الحار، رمضان والأعياد، لوجستيات النقل، وتأخر صرف المستخلصات.</li>
+</ul>
+<h2 style="margin-top:20px">صيغة المخرج الموحدة</h2>
+<ul class="rules">
+<li>ملخص من سطرين ← المالك والمتأثرون ← التحليل والقرار ← الأثر (تكلفة، زمن، جودة، سلامة، تعاقد) ← الإجراءات (من | ماذا | الموعد) ← الافتراضات.</li>
+</ul>
+</div>
+</section>
+
+<footer>المنظومة أداة دعم قرار، وليست بديلًا عن المستشار القانوني أو المحاسب القانوني أو المهندس الاستشاري المعتمد في القرارات الملزمة.</footer>
+</div>
+
+<script>
+const D=[
+{id:"exec",n:"الإدارة التنفيذية",s:"قرار Go/No-Go والمحفظة",t:["دراسة العطاءات واتخاذ قرار المشاركة","مراجعة ربحية المحفظة ومؤشرات الأداء","اعتماد الاستراتيجية وتخصيص الموارد"],o:["تقرير الإدارة العليا الشهري","قرار Go/No-Go موثّق"],h:["tech","fin","mkt"],k:"هامش الربح الإجمالي للمحفظة ونسبة نجاح العطاءات"},
+{id:"tech",n:"المكتب الفني",s:"رسومات وجداول وRFI",t:["مراجعة الرسومات وإعداد Shop Drawings","إدارة RFI وSubmittals والمراسلات الفنية","إعداد الجداول الزمنية وتحديثها"],o:["سجل RFI وSubmittals","الجدول الزمني المرجعي"],h:["qs","exec_","qa"],k:"متوسط زمن الرد على RFI ونسبة اعتماد Shop Drawings من أول مرة"},
+{id:"qs",n:"حصر الكميات",s:"مقايسة وBOQ ومستخلصات",t:["حصر الكميات من الرسومات وربطها بـ BOQ","إعداد المستخلصات الكمية الجارية","مقارنة الكميات التعاقدية بالفعلية"],o:["جدول حصر معتمد","مستخلص كمي"],h:["price","cont","fin"],k:"نسبة الانحراف بين الكميات المقدّرة والمنفذة"},
+{id:"price",n:"التسعير",s:"تحليل أسعار وهامش",t:["تحليل الأسعار وتسعير العطاءات","احتساب فروق الأسعار وتسعير التغييرات","تحديد الهامش وتحليل الحساسية"],o:["تحليل سعر البند","ملف العطاء المالي"],h:["proc","fin","cont"],k:"الفرق بين السعر المقدَّر والتكلفة الفعلية للبند"},
+{id:"site",n:"التنفيذ",s:"الموقع والإنتاجية",t:["إدارة الموقع والتقارير اليومية والأسبوعية","قياس الإنتاجية وإعداد خطط الاسترداد","التسليم الابتدائي والنهائي"],o:["تقرير موقع أسبوعي","خطة استرداد التأخير"],h:["cont","proc","hr","fin"],k:"مؤشر أداء الجدول (SPI) ومعدل الإنتاجية الفعلي"},
+{id:"proc",n:"المشتريات",s:"موردون ومقاولو باطن",t:["طلب العروض ومقارنتها وترسية الأوامر","التعاقد مع مقاولي الباطن ومتابعة التوريد","متابعة تقلبات أسعار الخامات"],o:["جدول مقارنة عروض","أمر شراء أو عقد باطن"],h:["price","cont","fin","exec"],k:"الوفر مقابل التقدير ونسبة الالتزام بمواعيد التوريد"},
+{id:"fin",n:"المالية",s:"تدفق نقدي وتحصيل",t:["إدارة التدفق النقدي والتحصيل","متابعة خطابات الضمان والتكلفة الفعلية","الربحية والالتزامات الضريبية"],o:["تنبؤ التدفق النقدي","تقرير ربحية المشروع"],h:["exec","cont"],k:"أيام التحصيل (DSO) والتدفق النقدي الصافي للمشروع"},
+{id:"hr",n:"الموارد البشرية",s:"أطقم وأجور وتأمينات",t:["تعيين أطقم المشروع وتوزيعها","الأجور والتأمينات والعمالة اليومية","التدريب وتأهيل الكوادر"],o:["خطة تحميل الموارد","سجل العمالة والتأمينات"],h:["site","fin","hse"],k:"معدل دوران العمالة وساعات التدريب للفرد"},
+{id:"qa",n:"الجودة",s:"ITP واختبارات وNCR",t:["إعداد خطط الفحص والاختبار (ITP)","اعتماد المواد وإصدار NCR","قوائم الملاحظات (Snag List) قبل التسليم"],o:["سجل NCR","تقرير اختبارات المواد"],h:["site","tech","proc","fin"],k:"عدد NCR لكل مشروع ونسبة إعادة العمل"},
+{id:"hse",n:"السلامة والصحة المهنية",s:"مخاطر وتصاريح عمل",t:["تقييم المخاطر وإصدار تصاريح العمل","التفتيش على السلامة والتحقيق في الحوادث","توعية الفرق بالموقع"],o:["خطة السلامة للمشروع","تقرير حادث أو شبه حادث"],h:["site","hr","cont","exec"],k:"معدل تكرار الإصابات (TRIR) وساعات العمل بلا حوادث"},
+{id:"cont",n:"العقود والمطالبات",s:"أوامر تغيير وغرامات",t:["قراءة بنود العقد وإرسال الإخطارات في مواعيدها","إدارة أوامر التغيير والمطالبات","التعامل مع الغرامات والنزاعات"],o:["إخطار تعاقدي","ملف مطالبة موثّق"],h:["tech","qs","price","site","fin"],k:"نسبة المطالبات المقبولة والإخطارات المرسلة في الميعاد"},
+{id:"mkt",n:"التسويق وتطوير الأعمال",s:"تأهيل وعروض فنية",t:["ملف الشركة وطلبات التأهيل المسبق","إعداد العروض الفنية","علاقات العملاء ومتابعة الـ Pipeline"],o:["ملف التأهيل","تقرير Pipeline"],h:["exec","fin","hr","qa","hse"],k:"قيمة الفرص في الـ Pipeline ونسبة التأهيل الناجح"}
+];
+const alias={exec_:"exec"};
+const byId=Object.fromEntries(D.map(d=>[d.id,d]));
+const nm=i=>byId[alias[i]||i].n;
+const E=[
+{e:"أمر تغيير أو أعمال إضافية",o:"cont",c:["tech","qs","price","site","fin"]},
+{e:"تأخير في الجدول",o:"site",c:["cont","proc","hr","fin"]},
+{e:"ارتفاع سعر خامة (حديد، أسمنت، كابلات)",o:"proc",c:["price","cont","fin","exec"]},
+{e:"عدم مطابقة (NCR)",o:"qa",c:["site","tech","proc","fin"]},
+{e:"حادث أو شبه حادث",o:"hse",c:["site","hr","cont","exec"]},
+{e:"عطاء جديد",o:"exec",c:["tech","qs","price","proc","fin","cont","mkt"]},
+{e:"مستخلص جار",o:"qs",c:["tech","cont","fin"]},
+{e:"طلب تأهيل مسبق",o:"mkt",c:["exec","fin","hr","qa","hse"]}
+];
+const $=s=>document.querySelector(s);
+const grid=$("#grid"),det=$("#detail");
+D.forEach((d,i)=>{const b=document.createElement("button");b.className="dep";b.dataset.id=d.id;
+b.innerHTML=`<b>${String(i+1).padStart(2,"0")}</b><span>${d.n}</span><small style="color:var(--mut)">${d.s}</small>`;
+b.onclick=()=>show(d.id);grid.appendChild(b)});
+function show(id){const d=byId[id];
+grid.querySelectorAll(".dep").forEach(b=>b.setAttribute("aria-pressed",b.dataset.id===id));
+const li=a=>a.map(x=>`<li>${x}</li>`).join("");
+det.innerHTML=`<h2>مهارة ${d.n}</h2><p class="sub">${d.s}</p>
+<div class="cols"><div><h3>المهام الأساسية</h3><ul>${li(d.t)}</ul></div>
+<div><h3>المخرجات</h3><ul>${li(d.o)}</ul></div>
+<div><h3>تُسلِّم وتتنسق مع</h3><div class="chips">${d.h.map(x=>`<button class="chip" data-g="${alias[x]||x}">${nm(x)}</button>`).join("")}</div></div></div>
+<div class="kpi"><b>مؤشر الأداء:</b> ${d.k}</div>`;
+det.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{show(c.dataset.g);try{history.replaceState(null,"","#"+c.dataset.g)}catch(e){}});}
+const ev=$("#ev"),flow=$("#flow");
+E.forEach((x,i)=>ev.add(new Option(x.e,i)));
+function fl(){const x=E[ev.value];
+flow.innerHTML=`<span class="node own">${nm(x.o)} (المالك)</span>`+x.c.map(c=>`<span class="arr">←</span><span class="node">${nm(c)}</span>`).join("");}
+ev.onchange=fl;fl();
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
+document.querySelectorAll(".tab").forEach(o=>o.setAttribute("aria-selected",o===t));
+["deps","mx","rl"].forEach(s=>$("#"+s).hidden=s!==t.dataset.t);});
+const h=(location.hash||"").slice(1);show(byId[h]?h:"exec");
+</script>
+</body>
+</html>
